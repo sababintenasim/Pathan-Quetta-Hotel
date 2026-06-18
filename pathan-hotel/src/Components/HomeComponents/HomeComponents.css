@@ -1,0 +1,420 @@
+:root {
+      --gold: #d4af37;
+      --deep-red: #5d0000;
+      --charcoal: #111111;
+      --ivory: #fdf5e6;
+      --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--charcoal);
+      color: var(--ivory);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--charcoal); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+    /* Navigation */
+    nav {
+      height: 90px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      position: fixed;
+      top: 0; width: 100%;
+      z-index: 1000;
+      background: rgba(17, 17, 17, 0.85);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links { display: flex; gap: 40px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ivory);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* Hero Section */
+    /* .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: 
+                  url('Screenshot\ 2026-01-31\ 160305.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 20px;
+    }
+
+    .hero-urdu {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: var(--gold);
+      margin-bottom: 20px;
+      filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 4vw, 2rem);
+      letter-spacing: 8px;
+      margin-bottom: 30px;
+    } */
+     .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      overflow: hidden; /* Necessary for the zoom effect */
+      background-color: #000; /* Fallback */
+    }
+
+    /* The Background Layer */
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      /* High-end cinematic image of tea/dhaba culture */
+      background-image: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8)), 
+                        url('../../assets/images/Screenshot\ 2026-01-31\ 160305.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed; /* Creates a parallax effect on scroll */
+      z-index: 1;
+      animation: premiumZoom 20s infinite alternate;
+    }
+
+    /* Cinematic Zoom Animation */
+    @keyframes premiumZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+
+    /* Ensure content stays above the background */
+    .hero-urdu, .hero h1, .hero .btn-gold {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-urdu {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 5vw, 3rem);
+      letter-spacing: 10px;
+      margin-bottom: 40px;
+      color: var(--ivory);
+      text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    .btn-gold {
+      padding: 15px 40px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.9rem;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+    }
+    .about-video-container {
+      flex: 1;
+      min-width: 300px;
+      border: 1px solid var(--gold);
+      padding: 12px;
+      position: relative;
+      background: rgba(212, 175, 55, 0.05); /* Subtle glow behind video */
+      line-height: 0; /* Removes bottom gap */
+    }
+
+    .about-video-container video {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: sepia(20%) contrast(1.1); /* Adds a warm, premium vintage look */
+      object-fit: cover;
+    }
+
+    /* Adding a subtle overlay to the video to make it look like a cinema screen */
+    .about-video-container::after {
+      content: "";
+      position: absolute;
+      top: 12px; left: 12px; right: 12px; bottom: 12px;
+      background: linear-gradient(45deg, rgba(0,0,0,0.2), transparent);
+      pointer-events: none;
+    }
+
+    /* Content Sections */
+    section { padding: 100px 10%; position: relative; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    /* Menu Grid */
+    /* .menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+
+    .menu-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      padding: 40px;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--gold);
+    }
+
+    .menu-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--gold);
+    }
+
+    .menu-card .price {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: var(--ivory);
+      opacity: 0.8;
+    } */
+
+
+.menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 0; /* Remove padding to let image touch edges */
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden; /* Clips the zooming image */
+    }
+
+    /* Image Container */
+    .card-img-box {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .card-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+      filter: brightness(0.9) contrast(1.1);
+    }
+
+    /* Card Content */
+    .card-content {
+      padding: 25px;
+    }
+
+    .menu-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .menu-card p {
+      font-size: 0.85rem;
+      opacity: 0.7;
+      margin-bottom: 15px;
+      min-height: 40px; /* Keeps cards aligned */
+    }
+
+    .menu-card .price {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: var(--ivory);
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      padding-top: 15px;
+      display: inline-block;
+      width: 80%;
+    }
+
+    /* Hover States */
+    .menu-card:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--gold);
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    .menu-card:hover img {
+      transform: scale(1.1);
+      filter: brightness(1.1);
+    }
+
+
+    /* Experience/About Section */
+    .about-split {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .about-img {
+      flex: 1;
+      min-width: 300px;
+      border: 1px solid var(--gold);
+      padding: 15px;
+      position: relative;
+    }
+
+    .about-img img {
+      width: 100%;
+      display: block;
+      filter: grayscale(30%);
+    }
+
+    .about-text { flex: 1; min-width: 300px; }
+    .about-text p { font-size: 1.1rem; line-height: 1.8; opacity: 0.8; }
+
+    /* Gallery - Masonry Style */
+    .gallery-grid {
+      columns: 3 250px;
+      column-gap: 20px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      margin-bottom: 20px;
+      border-radius: 4px;
+      transition: var(--transition);
+      cursor: crosshair;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.02);
+      filter: brightness(1.2);
+    }
+
+    /* Footer */
+    footer {
+      padding: 80px 10% 40px;
+      background: #0a0a0a;
+      text-align: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+    }
+    .footer-link {
+  color: #fdf5e6;
+  text-decoration: none;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+  opacity: 0.7;
+}
+
+.footer-link:hover {
+  color: #d4af37;
+  opacity: 1;
+}
+
+/* Optional: Add a subtle gold divider above the footer links */
+.footer-links::before {
+    content: "";
+    width: 40px;
+    height: 1px;
+    background: #d4af37;
+    margin-bottom: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+    .footer-links { margin: 30px 0; display: flex; justify-content: center; gap: 30px; }
+    .footer-links a { color: var(--ivory); opacity: 0.6; text-decoration: none; font-size: 0.8rem; }
+
+    .truck-art-border {
+        height: 10px;
+        background: repeating-linear-gradient(
+            45deg,
+            #d4af37,
+            #d4af37 10px,
+            #5d0000 10px,
+            #5d0000 20px
+        );
+        width: 100%;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      section { padding: 60px 5%; }
+      .hero-urdu { font-size: 3rem; }
+    }

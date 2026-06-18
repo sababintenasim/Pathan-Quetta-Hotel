@@ -1,0 +1,184 @@
+.heritage-page {
+    background-color: #0d0d0d;
+    color: #fdf5e6;
+    font-family: 'Montserrat', sans-serif;
+}
+ /* Navigation */
+    nav {
+      height: 90px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      position: fixed;
+      top: 0; width: 100%;
+      z-index: 1000;
+      background: rgba(17, 17, 17, 0.85);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links { display: flex; gap: 40px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ivory);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+/* Hero Section */
+.heritage-hero {
+    height: 70vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('../../assets/images/heritage.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.urdu-title {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 3rem;
+    color: transparent;
+    margin-bottom: 10px;
+}
+
+.cinzel-font {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.gold-divider {
+    width: 100px;
+    height: 2px;
+    background: #d4af37;
+    margin: 20px auto;
+}
+
+/* Story Section */
+.heritage-story {
+    padding: 100px 10%;
+}
+
+.story-container {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    flex-wrap: wrap;
+}
+
+.story-image {
+    flex: 1;
+    position: relative;
+    min-width: 300px;
+}
+
+.story-image img {
+    width: 100%;
+    filter: sepia(30%) contrast(1.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.image-frame {
+    position: absolute;
+    top: 20px; left: -20px;
+    width: 100%; height: 100%;
+    border: 2px solid #d4af37;
+    z-index: -1;
+}
+
+.story-text {
+    flex: 1.2;
+}
+
+.gold-text { color: #d4af37; }
+
+/* Timeline */
+.timeline-section { padding: 100px 10%; background: #080808; }
+
+.timeline-container {
+    margin-top: 60px;
+    border-left: 1px solid rgba(212, 175, 55, 0.3);
+    padding-left: 40px;
+}
+
+.timeline-item {
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "⚔";
+    position: absolute;
+    left: -53px;
+    top: 0;
+    background: #080808;
+    color: #d4af37;
+    padding: 5px;
+}
+
+.year {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.event h4 { margin: 10px 0; letter-spacing: 1px; }
+.event p { opacity: 0.7; font-size: 0.9rem; line-height: 1.6; }
+
+/* Quote Section */
+.heritage-quote {
+    padding: 100px 10%;
+    text-align: center;
+    background: radial-gradient(circle, #1a0a0a, #0d0d0d);
+}
+
+.quote-box {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.quote-icon {
+    font-size: 5rem;
+    color: #d4af37;
+    display: block;
+    line-height: 0;
+    margin-bottom: 40px;
+    opacity: 0.3;
+}
+
+.quote-box p {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.quote-author {
+    color: #d4af37;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+}
